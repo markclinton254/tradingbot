@@ -1,0 +1,27 @@
+# Optional symbol configuration reference.
+#
+# Symbols and timeframes are primarily configured via the .env file
+# (SYMBOLS, TIMEFRAMES). This file documents the supported values and the
+# automatic broker-symbol mapping behaviour.
+
+# Configured symbols. The bot resolves each to the actual broker symbol at
+# runtime, tolerating broker prefixes/suffixes:
+#   XAUUSD  -> XAUUSD, XAUUSDc, XAUUSD.m, XAUUSD_i, XAUUSDmicro, m.XAUUSD, ...
+symbols:
+  - XAUUSD
+  - EURUSD
+  - GBPUSD
+
+# Timeframes collected and analysed (full set shown).
+timeframes:
+  - M1
+  - M5
+  - M15
+  - M30
+  - H1
+  - H4
+  - D1
+  - W1
+
+# Historical backfill window (days). 730 ~= 2 years.
+history_days: 730

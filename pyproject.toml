@@ -1,0 +1,56 @@
+[project]
+name = "tradingbot"
+version = "0.1.0"
+description = "Modular MT5 trading bot: data collection, SMC/ICT analysis, signals, execution, trade management and journaling."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "SQLAlchemy>=2.0",
+    "PyMySQL>=1.1",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "APScheduler>=3.10",
+    "pydantic>=2.5",
+    "pydantic-settings>=2.1",
+    "python-dotenv>=1.0",
+    "PyYAML>=6.0",
+    "cryptography>=41.0",
+]
+
+[project.optional-dependencies]
+mt5 = ["MetaTrader5>=5.0.45"]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "ruff>=0.5",
+    "mypy>=1.8",
+    "types-PyYAML",
+]
+
+[project.scripts]
+tradingbot = "tradingbot.main:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["tradingbot*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = false
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
